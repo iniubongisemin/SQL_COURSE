@@ -80,3 +80,35 @@ FROM university_professors;
 -- Doublecheck the contents of affiliations
 SELECT * 
 FROM affiliations;
+
+-- CONFORMING WITH DATA TYPES
+-- Let's add a record to the table
+INSERT INTO transactions (transaction_date, amount, fee) 
+VALUES (CAST('2018-09-24' AS DATE), 5454, '30');
+
+-- Doublecheck the contents
+SELECT *
+FROM transactions;
+
+-- TYPE CASTS
+-- Calculate the net amount as amount + fee
+SELECT transaction_date, CAST(amount AS INTEGER) + CAST(fee AS INTEGER) AS net_amount 
+FROM transactions;
+
+-- CHANGE TYPES WITH ALTER COLUMN
+-- 1. Have a look at the distinct university_shortname values in the professors table and take note of the length of the strings.
+-- Select the university_shortname column
+SELECT DISTINCT(university_shortname) 
+FROM professors;
+
+-- 2. Specify the correct fixed-length character type
+-- Specify the correct fixed-length character type
+ALTER TABLE professors
+ALTER COLUMN university_shortname
+TYPE CHAR(3);
+
+-- 3. Change the type of the firstname column to varchar(64).
+-- Change the type of firstname
+ALTER TABLE professors
+ALTER COLUMN firstname
+TYPE VARCHAR(64);
