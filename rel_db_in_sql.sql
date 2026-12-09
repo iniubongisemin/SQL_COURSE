@@ -112,3 +112,29 @@ TYPE CHAR(3);
 ALTER TABLE professors
 ALTER COLUMN firstname
 TYPE VARCHAR(64);
+
+-- DISALLOW NULL VALUES WITH SET NOT NULL
+-- 1. Add a not-null constraint for the firstname column.
+-- Disallow NULL values in firstname
+ALTER TABLE professors 
+ALTER COLUMN firstname SET NOT NULL;
+
+-- 2. Add a not-null constraint for the lastname column.
+-- Disallow NULL values in lastname
+ALTER TABLE professors
+ALTER COLUMN lastname
+SET NOT NULL;
+
+-- WHAT HAPPENS IF YOU TRY TO ENTER NULLs?
+INSERT INTO professors (firstname, lastname, university_shortname)
+VALUES (NULL, 'Miller', 'ETH');
+
+
+-- MAKE YOUR COLUMNS UNIQUE WITH ADD CONSTRAINT 
+-- 1. Make universities.university_shortname unique
+ALTER TABLE universities
+ADD CONSTRAINT university_shortname_unq UNIQUE(university_shortname);
+
+-- 2. Make organizations.organization unique
+ALTER TABLE organizations
+ADD CONSTRAINT organization_unq UNIQUE(organization);
