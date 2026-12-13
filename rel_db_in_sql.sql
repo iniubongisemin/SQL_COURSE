@@ -138,3 +138,19 @@ ADD CONSTRAINT university_shortname_unq UNIQUE(university_shortname);
 -- 2. Make organizations.organization unique
 ALTER TABLE organizations
 ADD CONSTRAINT organization_unq UNIQUE(organization);
+
+
+-- GET TO KNOW SELECT COUNT DISTINCT
+-- 1. Count the number of rows in universities
+SELECT COUNT(*) 
+FROM universities;
+
+-- 2. Count the number of distinct values in the university_city column
+SELECT COUNT(DISTINCT("university_city")) 
+FROM universities;
+
+
+-- IDENTIFY KEYS WITH SELECT COUNT DISTINCT
+-- Try out different combinations
+SELECT COUNT(DISTINCT(firstname, lastname))
+FROM professors;
