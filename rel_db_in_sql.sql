@@ -173,3 +173,39 @@ RENAME COLUMN university_shortname TO id;
 -- Make id a primary key
 ALTER TABLE universities
 ADD CONSTRAINT university_pk PRIMARY KEY (id);
+
+
+-- ADD A SERIAL SURROGATE
+-- 1.  Add the new column to the table
+ALTER TABLE professors 
+ADD COLUMN id serial;
+
+-- 2. Make id a primary key
+ALTER TABLE professors 
+ADD CONSTRAINT professors_pkey PRIMARY KEY (id);
+
+-- 3. Have a look at the first 10 rows of professors
+SELECT *
+FROM professors
+LIMIT 10;
+
+
+-- CONCATENATE COLUMNS TO A SURROGATE KEY
+-- 1. Count the number of distinct rows with columns make, model
+SELECT COUNT(DISTINCT(make, model)) 
+FROM cars;
+
+-- 2. Add the id column
+ALTER TABLE cars
+ADD COLUMN id VARCHAR(128);
+
+-- 3. Update id with make + model
+UPDATE cars
+SET id = CONCAT(make, model);
+
+-- 4. Make id a primary key
+ALTER TABLE cars
+ADD CONSTRAINT id_pk PRIMARY KEY(id);
+
+-- Have a look at the table
+SELECT * FROM cars;
