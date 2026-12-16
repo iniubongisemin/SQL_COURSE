@@ -209,3 +209,12 @@ ADD CONSTRAINT id_pk PRIMARY KEY(id);
 
 -- Have a look at the table
 SELECT * FROM cars;
+
+
+-- TEST YOUR KNOWLEDGE BEFORE ADVANCING
+-- Create the table
+CREATE TABLE students (
+  last_name VARCHAR(128) NOT NULL,
+  ssn INTEGER PRIMARY KEY,
+  phone_no CHAR(12)
+);
