@@ -243,3 +243,17 @@ FROM professors
 JOIN universities
 ON professors.university_id = universities.id
 WHERE universities.university_city = 'Zurich';
+
+
+-- ADD FOREIGN KEYS TO THE "AFFILIATIONS" TABLE
+-- 1. Add a professor_id column
+ALTER TABLE affiliations
+ADD COLUMN professor_id INTEGER REFERENCES professors (id);
+
+-- 2. Rename the organization column to organization_id
+ALTER TABLE affiliations
+RENAME COLUMN organization TO organization_id;
+
+-- 3. Add a foreign key on organization_id
+ALTER TABLE affiliations
+ADD CONSTRAINT affiliations_organization_fkey FOREIGN KEY (organization_id) REFERENCES organizations (id);
