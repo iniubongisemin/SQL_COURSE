@@ -31,3 +31,18 @@ FROM
 -- Get all the week_id's that are from July, 2019
 INNER JOIN week_dim ON runs_fact.week_id = week_dim.week_id
 WHERE week_dim.month = 'July' and week_dim.year = '2019';
+
+-- ADDING FOREIGN KEYS
+-- Add the book_id foreign key
+ALTER TABLE fact_booksales ADD CONSTRAINT sales_book
+    FOREIGN KEY (book_id) REFERENCES dim_book_star (book_id);
+    
+-- Add the time_id foreign key
+ALTER TABLE fact_booksales ADD CONSTRAINT sales_time
+    FOREIGN KEY (time_id) REFERENCES dim_time_star (time_id);
+    
+-- Add the store_id foreign key
+ALTER TABLE fact_booksales ADD CONSTRAINT sales_store
+    FOREIGN KEY (store_id) REFERENCES dim_store_star (store_id);
+
+	
